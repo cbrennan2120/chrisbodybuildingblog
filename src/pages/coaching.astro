@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="ELITE COACHING | CHRIS IRON">
+  <section class="coaching-hero">
+    <div class="hero-box card neon-border">
+      <h1 class="neon-text-magenta">EVOLUTION PROTOCOL</h1>
+      <p class="status-badge">CURRENTLY FULL - JOIN WAITLIST</p>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="service-card card">
+      <h3>01 PREP COACHING</h3>
+      <p>Meticulous peaking protocols for regional and national stages.</p>
+    </div>
+    <div class="service-card card">
+      <h3>02 OFF-SEASON</h3>
+      <p>Scientific hypertrophy blocks for maximal muscle accrual.</p>
+    </div>
+    <div class="service-card card">
+      <h3>03 LIFESTYLE</h3>
+      <p>Optimization of biology for high performers.</p>
+    </div>
+  </section>
+
+  <div class="waitlist-cta">
+    <a href="/contact" class="cta-primary neon-border">ENQUIRE ABOUT WAITLIST</a>
+  </div>
+
+  <style>
+    .coaching-hero { padding: 8rem 0; text-align: center; }
+    .hero-box { padding: 4rem; display: inline-block; }
+    .hero-box h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+    .status-badge { font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 4px; color: var(--neon-cyan); }
+    
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin-top: 4rem; text-align: center; }
+    .service-card h3 { color: var(--neon-cyan); margin-bottom: 1rem; }
+    
+    .waitlist-cta { text-align: center; margin-top: 6rem; }
+  </style>
+</BaseLayout>

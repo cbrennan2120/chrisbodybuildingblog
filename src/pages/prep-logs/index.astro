@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const logs = (await getCollection('prep-logs'))
+  .filter(log => log.data.visibility === 'public')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="PREP LOGS | CHRIS BODYBUILDING">
+  <div class="prep-header">
+    <h1 class="neon-text-cyan">THE LOGS</h1>
+    <p>Raw data, weight Tracking, and weekly updates <strong>{logs.length > 0 ? logs[0].data.weeksOut : '??'} WEEKS OUT</strong>.</p>
+  </div>
+
+  <section class="logs-container">
+    {logs.map(log => (
+        <div class="log-entry card">
+            <header>
+                <span class="log-date">{new Date(log.data.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                <span class="weeks-indicator neon-border">{log.data.weeksOut} WEEKS OUT</span>
+            </header>
+            
+            <h2>{log.data.title}</h2>
+            
+            <div class="log-metrics">
+                <div class="metric">
+                    <span>WEIGHT</span>
+                    <strong>{log.data.weight} LBS</strong>
+                </div>
+                <div class="metric">
+                    <span>STATUS</span>
+                    <strong class="neon-text-magenta">FOCUSED</strong>
+                </div>
+            </div>
+            
+            <div class="log-notes">
+                <p>{log.body.slice(0, 150)}...</p>
+            </div>
+            
+            <a href={`/prep-logs/${log.slug}`} class="view-log">VIEW WEEKLY DATA &rarr;</a>
+        </div>
+    ))}
+
+    {!logs.length && <p class="empty-state">No public logs available yet. Check back during peak week.</p>}
+  </section>
+
+  <style>
+    .prep-header { text-align: left; border-left: 4px solid var(--neon-cyan); padding-left: 2rem; margin-bottom: 4rem; }
+    .prep-header h1 { font-size: 3.5rem; margin-bottom: 0.5rem; }
+    
+    .logs-container { display: flex; flex-direction: column; gap: 3rem; }
+    
+    .log-entry { position: relative; padding: 2.5rem; }
+    .log-entry header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem; }
+    
+    .log-date { font-family: var(--font-display); font-size: 0.8rem; color: var(--text-secondary); }
+    .weeks-indicator { padding: 0.4rem 1rem; font-size: 0.7rem; font-family: var(--font-display); color: var(--neon-magenta); border-radius: 4px; border-color: rgba(255, 0, 255, 0.4); }
+    
+    .log-metrics { display: flex; gap: 4rem; margin-bottom: 2rem; padding: 1rem 0; border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    .metric { display: flex; flex-direction: column; gap: 0.3rem; }
+    .metric span { font-size: 0.6rem; letter-spacing: 2px; color: var(--text-secondary); }
+    .metric strong { font-size: 1.2rem; font-family: var(--font-display); color: var(--text-primary); }
+    
+    .log-notes { color: var(--text-secondary); font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }
+    .view-log { font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 2px; color: var(--neon-magenta); }
+    
+    .empty-state { text-align: center; padding: 4rem 0; color: var(--text-secondary); font-family: var(--font-display); }
+  </style>
+</BaseLayout>

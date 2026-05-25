@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const logs = await getCollection('prep-logs');
+  return logs.map(log => ({
+    params: { slug: log.slug },
+    props: { log },
+  }));
+}
+
+const { log } = Astro.props;
+const { Content } = await log.render();
+
+// Check if private
+if (log.data.visibility === 'private') {
+    // Hidden during static build
+}
+---
+
+<BaseLayout title={`PREP UPDATE - ${log.data.weeksOut} WEEKS OUT | CHRIS`}>
+  <article class="log-detail">
+    <header class="log-header">
+      <div class="meta-row">
+        <span class="neon-text-cyan">{new Date(log.data.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+        <span class="neon-border status-tag">{log.data.weeksOut} WEEKS OUT</span>
+      </div>
+      <h1>{log.data.title}</h1>
+      
+      <div class="metrics-grid">
+        <div class="metric-card card">
+          <span class="label">CURRENT WEIGHT</span>
+          <span class="value neon-text-magenta">{log.data.weight} LBS</span>
+        </div>
+        <div class="metric-card card">
+          <span class="label">STATUS</span>
+          <span class="value neon-text-cyan">IN PROGRESS</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="log-content markdown-content">
+      <Content />
+    </div>
+
+    {log.data.photos && log.data.photos.length > 0 && (
+      <section class="photo-gallery">
+        <h2>PHYSIQUE UPDATE</h2>
+        <div class="gallery-grid">
+          {log.data.photos.map(photo => (
+            <div class="gallery-item card">
+              <img src={photo} alt="Physique Update" />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <footer class="log-footer">
+      <a href="/prep-logs" class="back-link">&larr; BACK TO LOGS</a>
+    </footer>
+  </article>
+
+  <style is:global>
+    .log-detail { max-width: 900px; margin: 0 auto; padding: 2rem 0; }
+    .log-header { text-align: center; margin-bottom: 5rem; }
+    .log-header h1 { font-size: 3.5rem; margin-top: 1.5rem; letter-spacing: 2px; }
+    
+    .meta-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-size: 0.9rem; margin-bottom: 2rem; }
+    .status-tag { padding: 0.5rem 1.5rem; border-radius: 4px; color: var(--neon-magenta); border-color: var(--neon-magenta); }
+    
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 3rem; }
+    .metric-card { text-align: center; padding: 2rem; background: rgba(255, 255, 255, 0.02); }
+    .metric-card .label { display: block; font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 4px; margin-bottom: 0.5rem; }
+    .metric-card .value { font-family: var(--font-display); font-size: 2.2rem; }
+    
+    .log-content { font-size: 1.15rem; line-height: 1.9; padding: 4rem 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.1); margin-bottom: 4rem; }
+    .log-content h2, .log-content h3 { color: var(--neon-cyan); margin-top: 3rem; }
+    
+    .photo-gallery { margin-bottom: 5rem; }
+    .photo-gallery h2 { margin-bottom: 2rem; color: var(--neon-magenta); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+    .gallery-item { padding: 0.5rem; border-color: rgba(0, 255, 255, 0.1); }
+    .gallery-item img { width: 100%; border-radius: 4px; }
+    
+    .log-footer { text-align: center; margin-top: 4rem; }
+    .back-link { font-family: var(--font-display); font-size: 1rem; letter-spacing: 2px; }
+  </style>
+</BaseLayout>

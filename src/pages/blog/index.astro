@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Only get public posts (unless we are authenticated)
+const posts = (await getCollection('blog'))
+  .filter(post => post.data.visibility === 'public')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="ALL BLOG POSTS | CHRIS BODYBUILDING">
+  <section class="blog-header">
+    <h1 class="neon-text-magenta">BLOG FEED</h1>
+    <p>Raw insights into training, nutrition, and prep.</p>
+    
+    <div class="search-container">
+      <input type="text" id="blogSearch" placeholder="SEARCH POSTS (e.g. Prep, Nutrition...)" class="neon-border" />
+    </div>
+  </section>
+
+  <div class="post-grid" id="postGrid">
+    {posts.map(post => (
+      <article class="card blog-post" data-title={post.data.title.toLowerCase()} data-excerpt={post.data.excerpt?.toLowerCase()} data-tags={post.data.tags.join(' ').toLowerCase()}>
+        <span class="post-date">{new Date(post.data.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+        <h2>{post.data.title}</h2>
+        <p>{post.data.excerpt}</p>
+        <div class="tags">
+          {post.data.tags.map(tag => (
+            <span class="tag">#{tag}</span>
+          ))}
+        </div>
+        <a href={`/blog/${post.slug}`} class="read-more">READ FULL ANALYSIS &rarr;</a>
+      </article>
+    ))}
+  </div>
+
+  {!posts.length && <p class="empty-state">No public logs available yet. Check back soon for updates.</p>}
+
+  <script>
+    const searchInput = document.getElementById('blogSearch');
+    const blogPosts = document.querySelectorAll('.blog-post');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      
+      blogPosts.forEach(post => {
+        const title = post.getAttribute('data-title');
+        const excerpt = post.getAttribute('data-excerpt');
+        const tags = post.getAttribute('data-tags');
+        
+        if (title.includes(term) || excerpt.includes(term) || tags.includes(term)) {
+          post.style.display = 'block';
+        } else {
+          post.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+  <style>
+    .blog-header {
+      margin-bottom: 4rem;
+      border-left: 4px solid var(--neon-magenta);
+      padding-left: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .search-container {
+        margin-top: 1rem;
+    }
+
+    #blogSearch {
+        width: 100%;
+        max-width: 500px;
+        padding: 1rem;
+        background: rgba(13, 2, 33, 0.5);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        border-radius: 4px;
+        outline: none;
+        transition: box-shadow 0.3s ease;
+    }
+
+    #blogSearch:focus {
+        box-shadow: var(--glow-cyan);
+        border-color: var(--neon-cyan);
+    }
+
+    .blog-header h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+    
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 3rem;
+    }
+    
+    .post-date {
+      color: var(--neon-cyan);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+      display: block;
+      font-family: var(--font-display);
+    }
+    
+    .tags {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    
+    .tag {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .read-more {
+      margin-top: 1.5rem;
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 4rem 0;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+    }
+  </style>
+</BaseLayout>

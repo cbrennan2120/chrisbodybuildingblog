@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PrepTicker from '../components/PrepTicker.astro';
+---
+
+<BaseLayout 
+  title="CHRIS BODYBUILDING | Prep Log & Iron Blog" 
+  description="Former professional cyberathlete, veteran retail leader, and competitive NPC bodybuilder. Read the prep logs, competition journal, and metabolic-precision strategy."
+>
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge neon-border">STATUS: PREP IN PROGRESS</div>
+      <h1 class="hero-title">BEYOND THE <span class="neon-text-magenta">IRON</span></h1>
+      <p class="hero-subtitle">SCIENTIFIC PREP. RELENTLESS DRIVE. PURE BODYBUILDING.</p>
+      
+      <div class="cta-group">
+        <a href="/blog" class="cta-primary neon-border">READ THE LOGS</a>
+        <a href="/about" class="cta-secondary">MY MISSION</a>
+      </div>
+    </div>
+  </section>
+
+  <PrepTicker weeksOut={8} status="FOCUSED" weight={215} />
+
+  <section class="featured-section">
+    <header class="section-header">
+      <h2 class="neon-text-magenta">LATEST UPDATES</h2>
+      <a href="/blog" class="view-all">VIEW ALL POSTS &rarr;</a>
+    </header>
+    <div class="post-grid">
+      <div class="card">
+        <span class="post-date">MARCH 24, 2026</span>
+        <h3>8 WEEKS OUT: METABOLIC CHECKPOINT</h3>
+        <p>Current state of the physique and the plan for the next training block.</p>
+        <a href="/blog/8-weeks-out" class="read-more">CONTINUE READING &rarr;</a>
+      </div>
+      <div class="card">
+        <span class="post-date">MARCH 20, 2026</span>
+        <h3>SUPPLEMENTATION AT DEPTH</h3>
+        <p>Breaking down the micronutrient strategy for late-stage dieting.</p>
+        <a href="/blog/supplementation" class="read-more">CONTINUE READING &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .hero-section {
+      padding: 10rem 0;
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 0, 255, 0.15) 0%, transparent 80%);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--neon-magenta);
+      margin-bottom: 2rem;
+      border-radius: 4px;
+    }
+    
+    .hero-title {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+    }
+    
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      letter-spacing: 6px;
+      margin-bottom: 4rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+    
+    .view-all {
+        font-family: var(--font-display);
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    .cta-primary {
+      padding: 1.2rem 3rem;
+      background: rgba(255, 0, 255, 0.05);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .cta-primary:hover {
+      background: var(--neon-magenta);
+      color: var(--bg-deep);
+      box-shadow: 0 0 50px var(--neon-magenta);
+      transform: scale(1.05);
+    }
+    
+    .cta-secondary {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      color: var(--text-secondary);
+    }
+
+    .cta-secondary:hover {
+        color: var(--neon-cyan);
+    }
+    
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .post-date {
+      font-size: 0.8rem;
+      color: var(--neon-cyan);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    
+    .read-more {
+      margin-top: 1.5rem;
+      display: inline-block;
+      font-size: 0.9rem;
+      font-family: var(--font-display);
+    }
+    
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.5rem; }
+      .hero-stats { flex-direction: column; gap: 1.5rem; }
+      .cta-group { flex-direction: column; }
+    }
+  </style>
+</BaseLayout>

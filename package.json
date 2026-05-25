@@ -1,0 +1,16 @@
+{
+  "name": "chrisbodybuildingblog",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^4.0.0",
+    "decap-cms-app": "^3.0.0"
+  }
+}

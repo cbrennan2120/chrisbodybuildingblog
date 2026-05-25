@@ -1,0 +1,106 @@
+---
+import '../styles/global.css';
+
+const { 
+  title = 'Chris Bodybuilding Blog', 
+  description = 'Official site for prep updates, bodybuilding logs, and more.',
+  ogImage = 'https://chrisbrennan.net/assets/show/badge1-solo-front.jpg',
+  ogType = 'website'
+} = Astro.props;
+
+// Dynamically resolve page URL
+const canonicalUrl = Astro.url.href;
+
+// Ensure ogImage is a fully-qualified absolute URL
+const resolvedOgImage = ogImage.startsWith('http') 
+  ? ogImage 
+  : `https://chrisbrennan.net${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={resolvedOgImage} />
+    
+    <!-- Twitter / X -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={resolvedOgImage} />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem 0;
+        border-bottom: 2px dashed var(--grid-color);
+        margin-bottom: 2rem;
+      }
+      
+      .logo {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-shadow: var(--glow-magenta);
+        color: var(--neon-magenta);
+      }
+      
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+      
+      .nav-links a {
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+      }
+      
+      footer {
+        padding: 4rem 0;
+        text-align: center;
+        border-top: 2px dashed var(--grid-color);
+        margin-top: 4rem;
+        color: var(--text-secondary);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav>
+        <a href="/" class="logo">CHRIS PREP</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/blog">Blog</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+        </div>
+      </nav>
+      
+      <main>
+        <slot />
+      </main>
+      
+      <footer>
+        <p>&copy; 2026 CHRIS BODYBUILDING. POWERED BY NEON & IRON.</p>
+      </footer>
+    </div>
+  </body>
+</html>

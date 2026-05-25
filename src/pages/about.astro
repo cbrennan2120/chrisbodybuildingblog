@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="MY MISSION | CHRIS BODYBUILDING">
+  <section class="about-hero card">
+    <h1 class="neon-text-magenta">THE ENGINE ROOM</h1>
+    <p>Bodybuilding is not just a sport; it is a meticulous optimization of biology, psychology, and iron.</p>
+    
+    <div class="mission-statement">
+      <p>I built this space to document my own prep and share raw, data-driven insights into the world of elite bodybuilding. No generic templates, no fluff—just the iron and the numbers.</p>
+    </div>
+  </section>
+
+  <section class="values-grid">
+    <div class="value">
+        <h3>01 HYPERTROPHY</h3>
+        <p>Scientific training principles grounded in biomechanics.</p>
+    </div>
+    <div class="value">
+        <h3>02 METABOLISM</h3>
+        <p>Intelligent dieting through prep and off-season cycles.</p>
+    </div>
+    <div class="value">
+        <h3>03 DISCIPLINE</h3>
+        <p>Turning the gym floor into a laboratory of performance.</p>
+    </div>
+  </section>
+
+  <style>
+    .about-hero {
+      text-align: center;
+      padding: 6rem 3rem;
+      margin-bottom: 4rem;
+      background: linear-gradient(135deg, rgba(255, 0, 255, 0.05) 0%, rgba(0, 255, 255, 0.05) 100%);
+    }
+    
+    .about-hero h1 { font-size: 4rem; margin-bottom: 2rem; }
+    
+    .mission-statement {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.3rem;
+      line-height: 2;
+      color: var(--text-primary);
+    }
+    
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      text-align: center;
+    }
+    
+    .value h3 { font-size: 1.5rem; color: var(--neon-cyan); margin-bottom: 1rem; }
+    .value p { color: var(--text-secondary); font-size: 0.9rem; letter-spacing: 0.5px; }
+
+    @media (max-width: 992px) {
+      .values-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .about-hero h1 { font-size: 2.5rem; }
+    }
+  </style>
+</BaseLayout>
